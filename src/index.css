@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+
+@theme {
+  --color-page: #ffffff;
+  --color-warm: #fafaf7;
+  --color-brand: #6d28d9;
+  --color-brand-hover: #5b21b6;
+  --color-lavender: #ede9fe;
+  --color-sky: #dbeafe;
+  --color-mint: #d1fae5;
+  --color-peach: #ffedd5;
+  --color-pink: #fce7f3;
+  --color-ink: #181622;
+  /* Slate #64748B is used on white/warm only. Text on pastel fills uses --color-muted (>= 7:1). */
+  --color-slate: #64748b;
+  --color-muted: #475569;
+  --color-line: #e7e3ef;
+  /* Darker accents for text and chart marks on pastel fills */
+  --color-brand-deep: #4c1d95;
+  --color-sky-deep: #1d4ed8;
+  --color-mint-deep: #047857;
+  --color-peach-deep: #c2410c;
+  --color-pink-deep: #be185d;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --radius-ui: 8px;
+  --radius-card: 20px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+}
+
+::selection {
+  background: var(--color-lavender);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Gentle hover lift used by cards and illustrations */
+.lift {
+  transition: transform 180ms ease;
+}
+.lift:hover {
+  transform: translateY(-3px);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.reveal {
+  animation: reveal 380ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .lift:hover {
+    transform: none;
+  }
+}
